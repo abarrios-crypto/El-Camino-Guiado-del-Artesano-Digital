@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablero de Control: Taller de la Forja del Artesano (50 min)</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importación de fuentes épicas/medievales: Cinzel para títulos y EB Garamond para cuerpo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+    <style>
+        /* 1. Estética general: Pergamino Antiguo y Tinta Noble */
+        body {
+            font-family: 'EB Garamond', serif; /* Cuerpo con fuente clásica/antigua */
+            background-color: #fcf2e8; /* Fondo de pergamino claro */
+            color: #333333; /* Texto oscuro noble (tinta profunda) */
+        }
+        /* Nueva clase para títulos épicos con Cinzel */
+        .epic-title {
+            font-family: 'Cinzel', serif; /* Títulos impactantes */
+            font-weight: 700;
+        }
+        
+        /* 2. Color Épico Principal (Verde Alquimista/Esmeralda Profundo) */
+        .epic-green {
+            color: #006400; /* Verde Esmeralda Profundo para acentos de autoridad */
+        }
+        
+        /* 3. Degradado Elixir/Poción para botones y acción (simulando un brebaje activo) */
+        .elixir-gradient {
+            background-image: linear-gradient(to right, #004d00, #00cc00); /* Verde oscuro a verde brillante */
+        }
+        
+        /* 4. Fondo para las secciones principales (pergamino ligeramente más oscuro y enmarcado) */
+        .scroll-card {
+            background-color: #f7ebdb; 
+        }
+        
+        /* 5. Borde Épico para el guion (simula una inscripción destacada o sello) */
+        .scroll-border { 
+            border-left-color: #808000; /* Verde oliva/musgo para los bordes */
+        }
+        
+        /* 6. Sombra de botón que resalta el elixir/sello */
+        .button-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 100, 0, 0.4), 0 2px 4px -2px rgba(0, 100, 0, 0.4);
+            color: white; /* Asegura que el texto del botón sea blanco */
+        }
+        /* Sombra más pesada para dar sensación de volumen (pergamino montado) */
+        .main-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 7. Clase para aumentar la legibilidad del contenido (Guion y Acción) */
+        .legible-content {
+            font-size: 1.25rem; /* Aumenta el texto a 20px (base tailwind text-xl) */
+            line-height: 1.75rem; /* Aumenta el interlineado (base tailwind leading-7) */
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Contenedor Principal -->
+    <div class="max-w-4xl mx-auto p-4 sm:p-8">
+
+        <!-- Encabezado Fijo -->
+        <header class="sticky top-0 bg-[#fcf2e8] pt-4 pb-3 z-10 border-b-2 border-[#808000]">
+            <!-- Título principal con la fuente Cinzel -->
+            <h1 class="text-3xl font-bold epic-green epic-title">El Sendero del Alquimista Creativo</h1>
+            <!-- Título secundario simplificado para proyección -->
+            <p class="text-lg text-gray-700 mt-1">Taller de la Forja del Artesano (50 Minutos)</p>
+            <div class="flex justify-between items-center mt-3">
+                <div class="text-xl font-semibold">
+                    <span class="text-gray-700">Paso Actual: </span>
+                    <span id="currentStepDisplay" class="epic-green">1 / 10</span>
+                </div>
+                <!-- Tiempo en color de urgencia (Epic Green) -->
+                <div class="text-2xl font-bold epic-green">
+                    Tiempo Total Restante: <span id="totalTimeRemaining">50:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido Dinámico del Paso -->
+        <main class="mt-6 p-6 scroll-card rounded-xl main-shadow border border-[#808000]">
+
+            <!-- Tiempo Asignado para el Paso -->
+            <div class="flex items-center space-x-3 mb-4">
+                <!-- Ícono de reloj con color épico (Green) -->
+                <svg class="w-6 h-6 epic-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <p class="text-xl font-bold">Tiempo Asignado para este Paso: <span id="stepDuration" class="epic-green"></span></p>
+            </div>
+
+            <!-- Título del Paso con la fuente Cinzel -->
+            <h2 id="stepTitle" class="text-3xl font-extrabold mb-4 text-[#006400] border-b pb-2 border-gray-400 epic-title"></h2>
+
+            <!-- Guion para el Facilitador (Estilo inscripción en pergamino) -->
+            <div class="mb-6 border-l-4 scroll-border pl-4 py-2 bg-[#f7ebdb] rounded-md shadow-inner">
+                <!-- Texto de ayuda en verde oscuro. -->
+                <p class="text-sm font-semibold text-[#006400] mb-2">🎙️ Tu Narrativa Guía:</p>
+                <!-- Contenido del guion con fuente grande y legible -->
+                <p id="facilitatorScript" class="legible-content italic text-gray-800"></p>
+            </div>
+
+            <!-- Acción del Asistente (Estilo bloque de instrucción) -->
+            <div class="p-4 bg-[#f7ebdb] rounded-lg border border-gray-400 shadow-md">
+                <!-- Texto de ayuda en verde más suave. -->
+                <p class="text-sm font-semibold text-gray-600 mb-2">🛠️ Acción del Artesano:</p>
+                <!-- Contenido de la acción con fuente grande y legible -->
+                <p id="attendeeAction" class="legible-content text-gray-700"></p>
+            </div>
+
+        </main>
+
+        <!-- Botón de Navegación -->
+        <div class="mt-8 flex justify-between">
+            <button id="prevStepBtn" class="px-6 py-3 rounded-xl bg-gray-500 hover:bg-gray-600 text-white font-semibold transition-colors disabled:opacity-50 shadow-md">
+                ← Paso Anterior
+            </button>
+            <!-- Botón Siguiente con degradado de elixir y sombra de sello -->
+            <button id="nextStepBtn" class="px-6 py-3 rounded-xl elixir-gradient hover:opacity-90 transition-opacity font-semibold button-shadow">
+                Siguiente Paso →
+            </button>
+        </div>
+
+        <!-- Leyenda de Cierre - Footer con texto oscuro y borde verde de autoridad -->
+        <footer class="mt-12 text-center text-gray-700 text-xs border-t-2 border-[#808000] pt-4">
+            <p class="mb-1">El Sendero de la Llama Activa | Guía para la Forja del Alquimista Creativo.</p>
+            <p>
+                © 2025 | Adriana A. Barrios Rodríguez | Diplomado en Gamificación en Entornos Digitales para la Docencia Universitaria | UAS | SAU | DGES | Todos los derechos reservados.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Array de pasos de la sesión con tiempos y guiones
+        const sessionSteps = [
+            { 
+                duration: 2, 
+                title: "I. ANCLAJE Y BIENVENIDA", 
+                script: "¡Bienvenidos, Artesanos! Retomo un poco de lo visto: la Gamificación es la forma en que **forjamos** el conocimiento. Hoy, exploraremos la **Microgamificación** de forma activa. Nuestro propósito es **aplicar la estructura: Propósito → Mecánica → Herramienta** a un objetivo curricular real.", 
+                action: "Se preparan con su documento o papel de construcción.",
+                phase: "I. Preparación"
+            },
+            { 
+                duration: 3, 
+                title: "Hechizo Central y Regla de Oro", 
+                script: "Nos enfocamos en un único propósito: el **Hechizo de los Retos Desafiantes** (El Motor). Recuerden la **Regla del Artesano**: La herramienta se elige según la **Mecánica** (el elemento de juego) que queremos activar: **Inclusión** o **Agilidad**.", 
+                action: "Escuchan y se enfocan en el concepto de Reto Desafiante.",
+                phase: "I. Preparación"
+            },
+            { 
+                duration: 5, 
+                title: "Paso 1: Definir la Materia Prima", 
+                script: "Cierren un momento los ojos. ¿Cuál es ese conocimiento que requiere **práctica y repetición** para ser dominado? **Escríbanlo: ese es su Hechizo.** Descompongan el contenido en **4 pares** de Contenido. ¡Esa es su Materia Prima!", 
+                action: "CONSTRUCCIÓN: Definen su **Propósito Curricular (Hechizo)** y generan **4 pares de contenido**.",
+                phase: "I. Preparación"
+            },
+            { 
+                duration: 2, 
+                title: "Pilar: Inclusión (Mapa Flexible)", 
+                script: "Abrimos el primer Santuario para el Pilar de la **Inclusión**. Queremos que la **Repetición** no sea rígida. Para esto invocamos a **Wordwall (La Forja)**. Su poder es la **Variedad de Formatos** (Mecánica).", 
+                action: "Escuchan y enfocan la **Variedad de Formatos** como la Mecánica de la Inclusión.",
+                phase: "II. Forja 1: Inclusión"
+            },
+            { 
+                duration: 10, 
+                title: "Paso 2: Construcción Misión Inclusión", 
+                script: "Diseñen su **Misión de Inclusión** con Wordwall: **1. Título.** **2. Propósito.** **3. El Reto:** Nombren dos formatos. **4. La Recompensa:** Definan el **Rango de Maestría** al superar ambos.", 
+                action: "DESARROLLO DE RECURSO: Desarrollan el recurso de Wordwall usando sus 4 pares de contenido.",
+                phase: "II. Forja 1: Inclusión"
+            },
+            { 
+                duration: 2, 
+                title: "Pilar: Motivación (Agilidad)", 
+                script: "Cambiamos de Santuario. Nuestro foco es la **Motivación** mediante la **Agilidad Visual**. Queremos un reto rápido y atractivo. Para esto, invocamos a **Interacty (La Red Dinámica)**. Su poder es el **Juego de Agilidad** (Mecánica).", 
+                action: "Escuchan y enfocan el **Juego de Agilidad** como la Mecánica de la Motivación.",
+                phase: "III. Forja 2: Agilidad"
+            },
+            { 
+                duration: 11, 
+                title: "Paso 3: Construcción Misión Agilidad", 
+                script: "Diseñen la **Misión de Agilidad** con Interacty: **1. Título.** **2. El Reto:** Elijan un formato y definan cómo medirán la **Agilidad** (*ej. completar en 60 segundos*). **3. La Recompensa:** Definan el **Sello de Explorador**.", 
+                action: "DESARROLLO DE RECURSO: Desarrollan el recurso de Interacty usando sus 4 pares de contenido.",
+                phase: "III. Forja 2: Agilidad"
+            },
+            { 
+                duration: 5, 
+                title: "Paso 4: La Encrucijada Estratégica", 
+                script: "Momento de la verdad. Si tuvieras solo **5 minutos en vivo** para practicar un reto de **Agilidad Visual**, ¿cuál es tu primera opción? Escriban en el chat solo el nombre y la palabra clave de por qué: *Interacty: Agilidad* o *Wordwall: Inclusión*.", 
+                action: "ANÁLISIS DE DISEÑO: Participan en el chat justificando su elección con los pilares aprendidos.",
+                phase: "IV. Cierre y Manifiesto"
+            },
+            { 
+                duration: 3, 
+                title: "Paso 5: Manifiesto Final y Evidencia", 
+                script: "Elige la misión que vas a implementar. Comparte tu Manifiesto en el chat: **'Para el Hechizo [Propósito], elijo [Wordwall/Interacty] porque su Mecánica de [Variedad/Agilidad] garantiza mi Pilar de [Inclusión/Motivación]'.**", 
+                action: "COMPROMISO: Publican su Manifiesto Final en el formulario compartido.",
+                phase: "IV. Cierre y Manifiesto"
+            },
+            { 
+                duration: 5, 
+                title: "Recompensa Final: Alquimista Creativo", 
+                script: "El último paso es la **Evidencia Constructiva**. Por favor, tomen una **foto o captura de pantalla** de su documento donde se vean las dos misiones que construyeron. **Súbanla al enlace de evidencia** (simulado). Al subirla, activarán su recompensa: ¡la insignia del **Alquimista Creativo**! ¡Gracias por forjar!", 
+                action: "EVIDENCIA: Toman la foto de su diseño y simulan la subida para recibir el reconocimiento.",
+                phase: "IV. Cierre y Manifiesto"
+            }
+        ];
+
+        let currentStep = 0;
+        const totalDurationMinutes = 50;
+        let startTime;
+        let timerInterval;
+
+        // Función para renderizar el paso actual
+        function renderStep() {
+            const step = sessionSteps[currentStep];
+
+            // Actualizar la interfaz
+            document.getElementById('currentStepDisplay').textContent = `${currentStep + 1} / ${sessionSteps.length}`;
+            // El título del paso usa texto más impactante (verde esmeralda)
+            document.getElementById('stepTitle').textContent = `${step.phase}: ${step.title}`;
+            document.getElementById('stepDuration').textContent = `${step.duration} Minutos`;
+            document.getElementById('facilitatorScript').innerHTML = step.script; 
+            
+            // Reemplazo condicional en las acciones
+            let actionText = step.action;
+            if (currentStep === 4) { // Paso 2: Construcción Misión Inclusión
+                actionText = "DESARROLLO DE RECURSO: Desarrollan el recurso de Wordwall usando sus 4 pares de contenido.";
+            } else if (currentStep === 6) { // Paso 3: Construcción Misión Agilidad
+                actionText = "DESARROLLO DE RECURSO: Desarrollan el recurso de Interacty usando sus 4 pares de contenido.";
+            } else if (currentStep === 8) { // Paso 5: Manifiesto Final y Evidencia
+                actionText = "COMPROMISO: Publican su Manifiesto Final en el formulario compartido.";
+            }
+            
+            document.getElementById('attendeeAction').textContent = actionText;
+
+            // Control de botones
+            document.getElementById('prevStepBtn').disabled = currentStep === 0;
+            if (currentStep === sessionSteps.length - 1) {
+                document.getElementById('nextStepBtn').textContent = 'Sesión Finalizada';
+                document.getElementById('nextStepBtn').disabled = true;
+                // Ajuste visual para el botón final (gris, sin elixir)
+                document.getElementById('nextStepBtn').classList.remove('elixir-gradient', 'button-shadow');
+                document.getElementById('nextStepBtn').classList.add('bg-gray-400', 'text-white', 'shadow-none');
+            } else {
+                document.getElementById('nextStepBtn').textContent = 'Siguiente Paso →';
+                document.getElementById('nextStepBtn').disabled = false;
+                // Restaurar el estilo del botón
+                document.getElementById('nextStepBtn').classList.add('elixir-gradient', 'button-shadow');
+                document.getElementById('nextStepBtn').classList.remove('bg-gray-400', 'text-white', 'shadow-none');
+            }
+        }
+
+        // Función para controlar el tiempo total
+        function startTotalTimer() {
+            startTime = Date.now();
+            timerInterval = setInterval(() => {
+                const elapsedMilliseconds = Date.now() - startTime;
+                const remainingMilliseconds = (totalDurationMinutes * 60 * 1000) - elapsedMilliseconds;
+
+                if (remainingMilliseconds <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('totalTimeRemaining').textContent = "00:00 (Tiempo Agotado)";
+                    return;
+                }
+
+                const totalSeconds = Math.floor(remainingMilliseconds / 1000);
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+
+                const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                document.getElementById('totalTimeRemaining').textContent = formattedTime;
+
+            }, 1000);
+        }
+
+        // Navegación
+        document.getElementById('nextStepBtn').addEventListener('click', () => {
+            if (currentStep < sessionSteps.length - 1) {
+                currentStep++;
+                renderStep();
+            }
+        });
+
+        document.getElementById('prevStepBtn').addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                renderStep();
+            }
+        });
+
+        // Inicialización
+        window.onload = () => {
+            renderStep();
+            startTotalTimer();
+        };
+
+    </script>
+</body>
+</html>
